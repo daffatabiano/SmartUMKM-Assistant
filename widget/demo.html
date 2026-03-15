@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kopi Nusantara — Premium Coffee Since 2019</title>
+  <meta name="description" content="Kopi premium dari kebun terbaik nusantara. Nikmati cita rasa autentik Indonesia di setiap tegukan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --espresso:  #0d0804;
+      --roast:     #1a0f08;
+      --bark:      #2e1b0e;
+      --mahogany:  #4a2c18;
+      --amber:     #c07830;
+      --gold:      #d4943e;
+      --honey:     #e8b060;
+      --cream:     #f5e8d0;
+      --latte:     #ede0c8;
+      --milk:      #faf4eb;
+      --white:     #ffffff;
+      --text-dim:  rgba(245,232,208,0.55);
+      --text-faint:rgba(245,232,208,0.30);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'Jost', sans-serif;
+      --bask:  'Libre Baskerville', Georgia, serif;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--espresso);
+      color: var(--cream);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a  { color: inherit; text-decoration: none; }
+
+    /* ─── GRAIN TEXTURE (SVG filter) ────────────────────────── */
+    .grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 180px;
+    }
+
+    /* ─── UTILITIES ──────────────────────────────────────────── */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+    .amber    { color: var(--amber); }
+    .gold     { color: var(--gold); }
+    .honey    { color: var(--honey); }
+    .cream    { color: var(--cream); }
+    .dim      { color: var(--text-dim); }
+    .eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .divider {
+      width: 48px; height: 1px;
+      background: var(--amber);
+      margin: 20px 0;
+    }
+    .divider.center { margin: 20px auto; }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes steam1 {
+      0%   { transform: translateY(0) scaleX(1)  rotate(0deg);   opacity: 0.5; }
+      50%  { transform: translateY(-24px) scaleX(1.3) rotate(3deg); opacity: 0.3; }
+      100% { transform: translateY(-48px) scaleX(0.8) rotate(-2deg); opacity: 0; }
+    }
+    @keyframes steam2 {
+      0%   { transform: translateY(0) scaleX(1)  rotate(0deg);   opacity: 0.4; }
+      50%  { transform: translateY(-28px) scaleX(0.9) rotate(-4deg); opacity: 0.2; }
+      100% { transform: translateY(-56px) scaleX(1.2) rotate(2deg); opacity: 0; }
+    }
+    @keyframes steam3 {
+      0%   { transform: translateY(0) rotate(0deg);   opacity: 0.35; }
+      100% { transform: translateY(-40px) rotate(5deg); opacity: 0; }
+    }
+    @keyframes rotate-slow { to { transform: rotate(360deg); } }
+    @keyframes pulse-ring {
+      0%   { transform: scale(0.95); opacity: 0.6; }
+      50%  { transform: scale(1.02); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.6; }
+    }
+    @keyframes shimmer {
+      0%  { background-position: -400px 0; }
+      100%{ background-position: 400px 0; }
+    }
+
+    .anim-1 { animation: fadeUp 0.8s ease both; }
+    .anim-2 { animation: fadeUp 0.8s ease 0.15s both; }
+    .anim-3 { animation: fadeUp 0.8s ease 0.30s both; }
+    .anim-4 { animation: fadeUp 0.8s ease 0.45s both; }
+    .anim-5 { animation: fadeUp 0.8s ease 0.60s both; }
+
+    /* ─── SCROLLBAR ──────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--espresso); }
+    ::-webkit-scrollbar-thumb { background: var(--mahogany); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--amber); }
+
+    /* ═══════════════════════════════════════════════════════════
+       NAVBAR
+    ════════════════════════════════════════════════════════════ */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      height: 72px;
+      display: flex; align-items: center;
+      padding: 0 40px;
+      background: linear-gradient(to bottom, rgba(13,8,4,0.97) 0%, rgba(13,8,4,0.0) 100%);
+      backdrop-filter: blur(0px);
+      transition: background 0.3s, backdrop-filter 0.3s;
+    }
+    .navbar.scrolled {
+      background: rgba(13,8,4,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(192,120,48,0.12);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      flex-shrink: 0;
+    }
+    .nav-logo-mark {
+      width: 38px; height: 38px;
+      border: 1.5px solid var(--amber);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .nav-logo-mark::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--amber) 30%, transparent 70%);
+      opacity: 0.25;
+    }
+    .nav-logo-mark span {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--amber);
+      letter-spacing: 0.05em;
+    }
+    .nav-logo-text { line-height: 1.15; }
+    .nav-logo-text strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.06em;
+    }
+    .nav-logo-text em {
+      display: block;
+      font-style: normal;
+      font-size: 9.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 36px;
+      margin: 0 auto;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,232,208,0.70);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0; right: 0;
+      height: 1px; background: var(--amber);
+      transform: scaleX(0); transition: transform 0.25s;
+    }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-order {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      background: var(--amber);
+      padding: 9px 22px;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-order:hover { background: var(--honey); transform: translateY(-1px); }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block; width: 24px; height: 1.5px; background: var(--cream);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+      background: var(--espresso);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 80% at 65% 50%, rgba(74,44,24,0.55) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(192,120,48,0.08) 0%, transparent 55%),
+        linear-gradient(135deg, #0d0804 0%, #1a0f08 40%, #150c06 100%);
+    }
+    /* Decorative batik ring */
+    .hero-ring {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 640px; height: 640px;
+    }
+    .hero-ring-outer {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(192,120,48,0.18);
+      animation: pulse-ring 5s ease-in-out infinite;
+    }
+    .hero-ring-mid {
+      position: absolute; inset: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(192,120,48,0.12);
+    }
+    .hero-ring-inner {
+      position: absolute; inset: 96px;
+      border-radius: 50%;
+      border: 1px solid rgba(192,120,48,0.08);
+    }
+    /* Coffee cup illustration (CSS) */
+    .coffee-cup-wrap {
+      position: absolute;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .steam-wrap {
+      display: flex; gap: 14px; margin-bottom: 2px;
+      height: 60px; align-items: flex-end;
+    }
+    .steam {
+      width: 3px; border-radius: 99px;
+      background: rgba(245,232,208,0.4);
+    }
+    .steam:nth-child(1) { height: 38px; animation: steam1 2.4s ease-in-out infinite; }
+    .steam:nth-child(2) { height: 52px; animation: steam2 2.8s ease-in-out infinite 0.4s; }
+    .steam:nth-child(3) { height: 32px; animation: steam3 2.2s ease-in-out infinite 0.8s; }
+    .steam:nth-child(4) { height: 46px; animation: steam1 3s ease-in-out infinite 1.1s; }
+    .steam:nth-child(5) { height: 28px; animation: steam2 2.5s ease-in-out infinite 0.2s; }
+    .coffee-cup {
+      position: relative;
+      width: 200px;
+    }
+    .cup-body {
+      width: 200px; height: 180px;
+      background: linear-gradient(160deg, #2e1b0e 0%, #1a0f08 60%, #0d0804 100%);
+      border-radius: 8px 8px 40px 40px;
+      border: 1.5px solid rgba(192,120,48,0.35);
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        inset 0 2px 8px rgba(232,176,96,0.1),
+        0 20px 60px rgba(0,0,0,0.6);
+    }
+    .cup-liquid {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 65%;
+      background: radial-gradient(ellipse 80% 60% at 40% 30%, #3d2210 0%, #1e0e08 60%, #150a05 100%);
+      border-radius: 0 0 38px 38px;
+    }
+    .cup-liquid::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(192,120,48,0.4), transparent);
+      border-radius: 50%;
+    }
+    .cup-foam {
+      position: absolute;
+      bottom: 60%;
+      left: 12px; right: 12px;
+      height: 20px;
+      background: radial-gradient(ellipse, #c8a87a 0%, #a07840 60%, transparent 100%);
+      border-radius: 50%;
+      opacity: 0.55;
+    }
+    .cup-shine {
+      position: absolute;
+      top: 16px; left: 18px;
+      width: 24px; height: 48px;
+      background: linear-gradient(180deg, rgba(245,232,208,0.12) 0%, transparent 100%);
+      border-radius: 99px;
+      transform: rotate(-12deg);
+    }
+    .cup-handle {
+      position: absolute;
+      right: -38px; top: 40px;
+      width: 44px; height: 70px;
+      border: 3px solid rgba(192,120,48,0.4);
+      border-left: none;
+      border-radius: 0 50px 50px 0;
+    }
+    .cup-saucer {
+      width: 240px; height: 20px;
+      background: linear-gradient(160deg, #2e1b0e, #1a0f08);
+      border-radius: 50%;
+      border: 1.5px solid rgba(192,120,48,0.25);
+      margin-top: -4px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    }
+    .cup-origin-badge {
+      margin-top: 24px;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--amber);
+      opacity: 0.7;
+    }
+
+    /* Hero content */
+    .hero-content {
+      position: relative; z-index: 5;
+      padding: 120px 40px 80px;
+      max-width: 620px;
+    }
+    .hero-est {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 32px;
+      animation: fadeIn 1s ease 0.2s both;
+    }
+    .hero-est-line { flex: 0 0 40px; height: 1px; background: var(--amber); }
+    .hero-est-text {
+      font-size: 11px; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--amber);
+    }
+    .hero-h1 {
+      font-family: var(--serif);
+      font-size: clamp(68px, 8vw, 108px);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+    }
+    .hero-h1 .outline-text {
+      -webkit-text-stroke: 1.5px var(--cream);
+      color: transparent;
+      display: block;
+    }
+    .hero-h1 .gold-text {
+      color: var(--amber);
+      font-style: italic;
+    }
+    .hero-h1 .indent { padding-left: 60px; }
+    .hero-sub {
+      margin-top: 28px;
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text-dim);
+      max-width: 400px;
+      line-height: 1.8;
+    }
+    .hero-ctas {
+      display: flex; align-items: center; gap: 24px;
+      margin-top: 44px;
+    }
+    .btn-primary {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      background: var(--amber);
+      padding: 16px 36px;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--honey);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(192,120,48,0.35);
+    }
+    .btn-ghost {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cream);
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(245,232,208,0.3);
+      transition: color 0.2s, border-color 0.2s;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .btn-ghost::after { content: '→'; font-size: 14px; }
+    .btn-ghost:hover { color: var(--amber); border-color: var(--amber); }
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      animation: fadeIn 1s ease 1.2s both;
+    }
+    .hero-scroll span {
+      font-size: 9px; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--text-faint);
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--amber), transparent);
+      animation: fadeUp 1.5s ease infinite;
+    }
+
+    /* Origin tags */
+    .hero-origins {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin-top: 44px;
+      animation: fadeIn 1s ease 0.8s both;
+    }
+    .origin-tag {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 6px 14px;
+      border: 1px solid rgba(192,120,48,0.2);
+      border-radius: 1px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .origin-tag:hover { border-color: var(--amber); color: var(--amber); }
+
+    /* ═══════════════════════════════════════════════════════════
+       MARQUEE STRIP
+    ════════════════════════════════════════════════════════════ */
+    .marquee-strip {
+      background: var(--amber);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-inner {
+      display: inline-block;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 20px;
+      margin-right: 40px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--espresso);
+    }
+    .marquee-dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--espresso); opacity: 0.4;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       ABOUT / STORY SECTION
+    ════════════════════════════════════════════════════════════ */
+    .about {
+      position: relative;
+      padding: 120px 0;
+      overflow: hidden;
+    }
+    .about-bg-text {
+      position: absolute;
+      top: 50%; left: -10px;
+      transform: translateY(-50%);
+      font-family: var(--serif);
+      font-size: clamp(120px, 16vw, 220px);
+      font-weight: 700;
+      color: rgba(74,44,24,0.18);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative; z-index: 2;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-img-frame {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    .about-img-bg {
+      width: 100%; height: 100%;
+      background:
+        radial-gradient(ellipse 60% 70% at 40% 35%, #3d2210 0%, #2e1b0e 40%, #1a0f08 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* CSS coffee beans */
+    .bean {
+      position: absolute;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3d2210 30%, #1a0f08 100%);
+      border: 1px solid rgba(192,120,48,0.2);
+    }
+    .bean::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 1.5px;
+      height: 70%;
+      background: rgba(192,120,48,0.3);
+      border-radius: 99px;
+    }
+    .bean-1 { width: 60px; height: 80px; top: 15%; left: 20%; transform: rotate(-20deg); }
+    .bean-2 { width: 44px; height: 60px; top: 40%; left: 55%; transform: rotate(35deg); opacity: 0.7; }
+    .bean-3 { width: 52px; height: 70px; top: 60%; left: 25%; transform: rotate(10deg); opacity: 0.8; }
+    .bean-4 { width: 36px; height: 50px; top: 22%; left: 65%; transform: rotate(-45deg); opacity: 0.5; }
+    .bean-5 { width: 64px; height: 84px; top: 52%; left: 55%; transform: rotate(55deg); opacity: 0.4; }
+
+    .about-img-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, transparent 30%, rgba(13,8,4,0.4) 100%);
+    }
+    .about-frame-deco {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      width: calc(100% - 20px); height: calc(100% - 20px);
+      border: 1px solid rgba(192,120,48,0.2);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(192,120,48,0.12);
+      margin-top: 40px;
+      border: 1px solid rgba(192,120,48,0.12);
+    }
+    .about-stat {
+      background: var(--espresso);
+      padding: 20px 22px;
+    }
+    .about-stat-num {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 300;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .about-stat-num sup { font-size: 18px; vertical-align: super; }
+    .about-stat-label {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 6px;
+    }
+    .about-text .eyebrow { margin-bottom: 20px; }
+    .about-h2 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--cream);
+    }
+    .about-h2 em { font-style: italic; color: var(--amber); }
+    .about-body {
+      margin-top: 24px;
+      font-size: 15px;
+      color: var(--text-dim);
+      line-height: 1.85;
+    }
+    .about-pullquote {
+      margin-top: 32px;
+      padding-left: 22px;
+      border-left: 2px solid var(--amber);
+    }
+    .about-pullquote p {
+      font-family: var(--bask);
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--latte);
+    }
+    .about-pullquote cite {
+      display: block;
+      margin-top: 10px;
+      font-style: normal;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       ORIGINS BAND
+    ════════════════════════════════════════════════════════════ */
+    .origins-band {
+      padding: 80px 0;
+      background: var(--roast);
+      border-top: 1px solid rgba(192,120,48,0.1);
+      border-bottom: 1px solid rgba(192,120,48,0.1);
+    }
+    .origins-header { text-align: center; margin-bottom: 60px; }
+    .origins-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(192,120,48,0.1);
+    }
+    .origin-card {
+      background: var(--roast);
+      padding: 36px 28px;
+      transition: background 0.25s;
+    }
+    .origin-card:hover { background: var(--bark); }
+    .origin-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+    .origin-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+    .origin-region {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 14px;
+    }
+    .origin-desc {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+    .origin-flavor {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .flavor-tag {
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--amber);
+      padding: 4px 10px;
+      border: 1px solid rgba(192,120,48,0.25);
+      border-radius: 1px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       MENU SECTION
+    ════════════════════════════════════════════════════════════ */
+    .menu {
+      padding: 120px 0;
+      position: relative;
+    }
+    .menu-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 64px;
+      gap: 40px;
+    }
+    .menu-header-left .eyebrow { margin-bottom: 16px; }
+    .menu-h2 {
+      font-family: var(--serif);
+      font-size: clamp(42px, 5vw, 64px);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--cream);
+    }
+    .menu-h2 em { color: var(--amber); font-style: italic; }
+    .menu-header-right {
+      font-size: 13px;
+      color: var(--text-dim);
+      max-width: 300px;
+      line-height: 1.7;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* Category tabs */
+    .menu-tabs {
+      display: flex; gap: 0;
+      margin-bottom: 48px;
+      border-bottom: 1px solid rgba(192,120,48,0.15);
+    }
+    .menu-tab {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 12px 28px 14px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+      margin-bottom: -1px;
+    }
+    .menu-tab.active {
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    /* Menu grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: rgba(192,120,48,0.06);
+    }
+    .menu-card {
+      background: var(--espresso);
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+      cursor: default;
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(192,120,48,0.35), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .menu-card:hover { background: var(--roast); }
+    .menu-card:hover::before { opacity: 1; }
+    .menu-card-number {
+      font-family: var(--serif);
+      font-size: 72px;
+      font-weight: 300;
+      color: rgba(74,44,24,0.3);
+      line-height: 1;
+      position: absolute;
+      top: 20px; right: 24px;
+      transition: color 0.3s;
+      user-select: none;
+    }
+    .menu-card:hover .menu-card-number { color: rgba(192,120,48,0.15); }
+    .menu-card-emoji {
+      font-size: 32px;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .menu-card-name {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .menu-card-desc {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .menu-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 20px;
+      border-top: 1px solid rgba(192,120,48,0.12);
+    }
+    .menu-card-price {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--amber);
+    }
+    .menu-card-price span {
+      font-family: var(--sans);
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 300;
+      margin-left: 3px;
+    }
+    .menu-stock {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .stock-ok  { color: rgba(74,222,128,0.7); }
+    .stock-low { color: var(--honey); }
+    .menu-card-tags {
+      display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .menu-tag {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      padding: 3px 9px;
+      border: 1px solid rgba(245,232,208,0.1);
+      border-radius: 1px;
+    }
+
+    /* Featured card (first item) */
+    .menu-card.featured {
+      grid-column: span 1;
+      background: linear-gradient(160deg, #2e1b0e 0%, #1a0f08 100%);
+      border-left: 2px solid var(--amber);
+    }
+    .menu-card.featured .menu-card-name { font-size: 28px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       PROCESS / HOW WE BREW
+    ════════════════════════════════════════════════════════════ */
+    .process {
+      padding: 100px 0;
+      background: var(--roast);
+      border-top: 1px solid rgba(192,120,48,0.08);
+    }
+    .process-header { text-align: center; margin-bottom: 80px; }
+    .process-h2 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4vw, 54px);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.15;
+    }
+    .process-h2 em { color: var(--amber); font-style: italic; }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 40px; left: calc(25% / 2); right: calc(25% / 2);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(192,120,48,0.3), rgba(192,120,48,0.3), transparent);
+    }
+    .process-step { padding: 0 28px; text-align: center; }
+    .process-step-num {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      border: 1px solid rgba(192,120,48,0.3);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 28px;
+      background: var(--espresso);
+      position: relative; z-index: 2;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .process-step:hover .process-step-num {
+      border-color: var(--amber);
+      box-shadow: 0 0 32px rgba(192,120,48,0.2);
+    }
+    .process-step-num span {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--amber);
+    }
+    .process-step-icon { font-size: 22px; margin-bottom: 12px; }
+    .process-step-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+    .process-step-desc {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.75;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       TESTIMONIALS
+    ════════════════════════════════════════════════════════════ */
+    .testimonials {
+      padding: 100px 0;
+      background: var(--espresso);
+      overflow: hidden;
+    }
+    .testimonials-header { text-align: center; margin-bottom: 64px; }
+    .testimonials-h2 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 300;
+      color: var(--cream);
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: rgba(192,120,48,0.06);
+    }
+    .testimonial-card {
+      background: var(--espresso);
+      padding: 40px 36px;
+      position: relative;
+    }
+    .testimonial-quote {
+      font-family: var(--serif);
+      font-size: 56px;
+      line-height: 0.6;
+      color: rgba(192,120,48,0.25);
+      margin-bottom: 20px;
+      display: block;
+    }
+    .testimonial-text {
+      font-family: var(--bask);
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--latte);
+      margin-bottom: 28px;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .testimonial-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--bark), var(--mahogany));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif);
+      font-size: 17px;
+      color: var(--amber);
+      flex-shrink: 0;
+      border: 1px solid rgba(192,120,48,0.25);
+    }
+    .testimonial-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--cream);
+    }
+    .testimonial-role {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 3px;
+    }
+    .testimonial-stars {
+      display: flex; gap: 3px; margin-bottom: 20px;
+    }
+    .star { color: var(--gold); font-size: 12px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       VISIT / LOCATION
+    ════════════════════════════════════════════════════════════ */
+    .visit {
+      padding: 100px 0;
+      background: var(--bark);
+      position: relative;
+      overflow: hidden;
+    }
+    .visit-bg-number {
+      position: absolute; right: -20px; top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--serif);
+      font-size: 280px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.02);
+      user-select: none; pointer-events: none;
+      line-height: 1;
+    }
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative; z-index: 2;
+    }
+    .visit-text .eyebrow { margin-bottom: 20px; }
+    .visit-h2 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 32px;
+    }
+    .visit-h2 em { font-style: italic; color: var(--amber); }
+    .visit-info { display: flex; flex-direction: column; gap: 20px; }
+    .visit-info-row { display: flex; gap: 18px; align-items: flex-start; }
+    .visit-info-icon {
+      width: 38px; height: 38px;
+      background: rgba(192,120,48,0.12);
+      border: 1px solid rgba(192,120,48,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      border-radius: 2px;
+    }
+    .visit-info-content {}
+    .visit-info-label {
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+    .visit-info-value {
+      font-size: 14px;
+      color: var(--cream);
+      line-height: 1.6;
+    }
+    .visit-cta { margin-top: 40px; }
+    /* CSS Map illustration */
+    .visit-map {
+      background: linear-gradient(135deg, #1e1008 0%, #150c06 100%);
+      border: 1px solid rgba(192,120,48,0.15);
+      border-radius: 4px;
+      aspect-ratio: 4/3;
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .map-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(192,120,48,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(192,120,48,0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .map-pin-wrap {
+      position: relative; z-index: 5;
+      display: flex; flex-direction: column; align-items: center; gap: 0;
+      animation: pulse-ring 3s ease-in-out infinite;
+    }
+    .map-pulse {
+      position: absolute;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(192,120,48,0.4);
+      animation: pulse-ring 2.5s ease-in-out infinite;
+    }
+    .map-pulse-2 {
+      width: 100px; height: 100px;
+      border: 1px solid rgba(192,120,48,0.2);
+      animation: pulse-ring 2.5s ease-in-out infinite 0.6s;
+    }
+    .map-pin-body {
+      width: 36px; height: 44px;
+      background: var(--amber);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      clip-path: polygon(50% 100%, 0% 30%, 8% 0%, 92% 0%, 100% 30%);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding-top: 6px;
+      position: relative; z-index: 10;
+    }
+    .map-pin-body::after {
+      content: '☕';
+      font-size: 14px;
+    }
+    .map-label {
+      background: rgba(13,8,4,0.9);
+      border: 1px solid rgba(192,120,48,0.3);
+      color: var(--cream);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      padding: 6px 14px;
+      border-radius: 2px;
+      margin-top: 12px;
+      white-space: nowrap;
+    }
+    /* Road lines */
+    .map-road-h {
+      position: absolute;
+      height: 1.5px;
+      background: rgba(192,120,48,0.12);
+    }
+    .map-road-v {
+      position: absolute;
+      width: 1.5px;
+      background: rgba(192,120,48,0.12);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       NEWSLETTER / CTA BAND
+    ════════════════════════════════════════════════════════════ */
+    .cta-band {
+      padding: 100px 0;
+      background: linear-gradient(135deg, #1a0f08, #0d0804);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-band-deco {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 50% 80% at 50% 50%, rgba(192,120,48,0.07) 0%, transparent 60%);
+    }
+    .cta-band-content { position: relative; z-index: 2; }
+    .cta-band-eyebrow { margin-bottom: 20px; }
+    .cta-band-h2 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--cream);
+      max-width: 600px;
+      margin: 0 auto 16px;
+    }
+    .cta-band-h2 em { color: var(--amber); font-style: italic; }
+    .cta-band-sub {
+      font-size: 15px;
+      color: var(--text-dim);
+      max-width: 400px;
+      margin: 0 auto 40px;
+    }
+    .cta-form {
+      display: flex; gap: 0;
+      max-width: 440px;
+      margin: 0 auto;
+      border: 1px solid rgba(192,120,48,0.3);
+    }
+    .cta-input {
+      flex: 1;
+      background: rgba(255,255,255,0.04);
+      border: none; outline: none;
+      padding: 16px 20px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--cream);
+    }
+    .cta-input::placeholder { color: var(--text-faint); }
+    .cta-submit {
+      background: var(--amber);
+      color: var(--espresso);
+      border: none; cursor: pointer;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 16px 24px;
+      transition: background 0.2s;
+    }
+    .cta-submit:hover { background: var(--honey); }
+
+    /* ═══════════════════════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════════════════════════ */
+    footer {
+      background: var(--espresso);
+      border-top: 1px solid rgba(192,120,48,0.1);
+      padding: 72px 0 32px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(192,120,48,0.08);
+    }
+    .footer-brand .nav-logo { margin-bottom: 20px; }
+    .footer-tagline {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.75;
+      max-width: 260px;
+    }
+    .footer-socials {
+      display: flex; gap: 12px; margin-top: 24px;
+    }
+    .social-btn {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(192,120,48,0.2);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      transition: border-color 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .social-btn:hover { border-color: var(--amber); background: rgba(192,120,48,0.08); }
+    .footer-col-title {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-dim);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-faint);
+    }
+    .footer-bottom-links {
+      display: flex; gap: 24px;
+    }
+    .footer-bottom-links a {
+      font-size: 11px;
+      color: var(--text-faint);
+      letter-spacing: 0.1em;
+      transition: color 0.2s;
+    }
+    .footer-bottom-links a:hover { color: var(--amber); }
+    .footer-badge {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      padding: 5px 14px;
+      border: 1px solid rgba(192,120,48,0.25);
+      border-radius: 1px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       NAVBAR SCROLL SCRIPT (minimal inline JS for scroll only)
+       No chatbot widget code
+    ════════════════════════════════════════════════════════════ */
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 60px; }
+      .about-visual { display: none; }
+      .origins-grid { grid-template-columns: 1fr 1fr; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; gap: 48px; }
+      .process-steps::before { display: none; }
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+      .visit-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .navbar { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .hero-ring { display: none; }
+      .coffee-cup-wrap { display: none; }
+      .hero-content { padding: 100px 20px 80px; }
+      .hero-h1 { font-size: clamp(52px, 12vw, 80px); }
+      .container { padding: 0 20px; }
+      .origins-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 36px; }
+      .menu-header { flex-direction: column; align-items: flex-start; }
+      .menu-header-right { text-align: left; }
+      .cta-form { flex-direction: column; }
+      .cta-submit { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark"><span>KN</span></div>
+    <div class="nav-logo-text">
+      <strong>Kopi Nusantara</strong>
+      <em>Premium Coffee · Est. 2019</em>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#asal">Asal Kopi</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#kunjungi">Kunjungi</a></li>
+  </ul>
+
+  <a href="#menu" class="nav-order">Pesan Sekarang</a>
+
+  <button class="nav-hamburger" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════ -->
+<section class="hero grain">
+  <div class="hero-bg"></div>
+
+  <!-- Decorative concentric rings -->
+  <div class="hero-ring">
+    <div class="hero-ring-outer"></div>
+    <div class="hero-ring-mid"></div>
+    <div class="hero-ring-inner"></div>
+  </div>
+
+  <!-- CSS Coffee Cup Illustration -->
+  <div class="coffee-cup-wrap" style="animation: fadeIn 1.4s ease 0.8s both; opacity: 0;">
+    <div class="steam-wrap">
+      <div class="steam"></div>
+      <div class="steam"></div>
+      <div class="steam"></div>
+      <div class="steam"></div>
+      <div class="steam"></div>
+    </div>
+    <div class="coffee-cup">
+      <div class="cup-body">
+        <div class="cup-liquid"></div>
+        <div class="cup-foam"></div>
+        <div class="cup-shine"></div>
+        <div class="cup-handle"></div>
+      </div>
+      <div class="cup-saucer"></div>
+    </div>
+    <div class="cup-origin-badge">Single Origin · Nusantara</div>
+  </div>
+
+  <!-- Content -->
+  <div class="hero-content">
+    <div class="hero-est anim-1">
+      <div class="hero-est-line"></div>
+      <div class="hero-est-text">Kopi Nusantara · Est. 2019</div>
+    </div>
+
+    <h1 class="hero-h1 anim-2">
+      <span>Cita</span>
+      <span class="gold-text">Rasa</span>
+      <span class="outline-text indent">Sejati</span>
+    </h1>
+
+    <p class="hero-sub anim-3">
+      Dari puncak Gayo hingga dataran Toraja — kami meracik cerita
+      di setiap cangkir kopi yang kami sajikan.
+    </p>
+
+    <div class="hero-ctas anim-4">
+      <a href="#menu" class="btn-primary">Jelajahi Menu</a>
+      <a href="#tentang" class="btn-ghost">Kenali Kami</a>
+    </div>
+
+    <div class="hero-origins">
+      <span class="origin-tag">Gayo Aceh</span>
+      <span class="origin-tag">Toraja Sulawesi</span>
+      <span class="origin-tag">Flores NTT</span>
+      <span class="origin-tag">Kintamani Bali</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Gulir ke Bawah</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     MARQUEE
+════════════════════════════════════════════════════════ -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">Single Origin Beans<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Hand-Roasted Daily<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Kopi Gayo Aceh<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Sustainable Farming<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Toraja Sulawesi<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Direct Trade<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Flores NTT<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Premium Roast<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Single Origin Beans<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Hand-Roasted Daily<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Kopi Gayo Aceh<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Sustainable Farming<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Toraja Sulawesi<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Direct Trade<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Flores NTT<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Premium Roast<span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════════════════ -->
+<section class="about" id="tentang">
+  <div class="about-bg-text">KOPI</div>
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Visual (CSS illustration) -->
+      <div class="about-visual">
+        <div class="about-img-frame">
+          <div class="about-img-bg">
+            <div class="bean bean-1"></div>
+            <div class="bean bean-2"></div>
+            <div class="bean bean-3"></div>
+            <div class="bean bean-4"></div>
+            <div class="bean bean-5"></div>
+            <!-- Center text overlay -->
+            <div style="position:relative;z-index:5;text-align:center;">
+              <div style="font-family:var(--serif);font-size:80px;font-weight:300;color:var(--amber);line-height:1;opacity:0.6;">☕</div>
+              <div style="font-family:var(--serif);font-size:14px;font-style:italic;color:var(--text-dim);margin-top:12px;letter-spacing:0.08em;">Dari Kebun ke Cangkir</div>
+            </div>
+          </div>
+          <div class="about-img-frame" style="position:absolute;inset:0;background:radial-gradient(at center,transparent 40%,rgba(13,8,4,0.55));pointer-events:none;"></div>
+        </div>
+        <div class="about-frame-deco"></div>
+
+        <div class="about-stats">
+          <div class="about-stat">
+            <div class="about-stat-num">12<sup>+</sup></div>
+            <div class="about-stat-label">Varian Kopi</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">4</div>
+            <div class="about-stat-label">Asal Daerah</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">5k<sup>+</sup></div>
+            <div class="about-stat-label">Pelanggan Setia</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">2019</div>
+            <div class="about-stat-label">Tahun Berdiri</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="about-text">
+        <div class="eyebrow">Tentang Kami</div>
+        <div class="divider"></div>
+        <h2 class="about-h2">
+          Merayakan kopi<br />
+          <em>nusantara</em> yang<br />
+          sesungguhnya
+        </h2>
+        <p class="about-body">
+          Kopi Nusantara lahir dari keyakinan sederhana: setiap biji kopi menyimpan cerita tentang tanah, tangan petani, dan budaya yang merawatnya. Kami bukan sekadar menjual kopi — kami menghubungkan Anda dengan warisan agrikultur Indonesia yang kaya.
+        </p>
+        <p class="about-body" style="margin-top:16px;">
+          Setiap batch kami roast secara manual, dikerjakan oleh roaster berpengalaman yang memahami karakter unik tiap biji dari Aceh, Sulawesi, Bali, hingga Flores.
+        </p>
+        <div class="about-pullquote">
+          <p>"Kopi bukan hanya minuman. Ia adalah jembatan antara budaya, tanah, dan mereka yang meminumnya."</p>
+          <cite>— Budi Hartono, Head Roaster</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     ASAL KOPI
+════════════════════════════════════════════════════════ -->
+<section class="origins-band" id="asal">
+  <div class="container">
+    <div class="origins-header">
+      <div class="eyebrow" style="text-align:center;margin-bottom:16px;">Kopi Kami</div>
+      <h2 style="font-family:var(--serif);font-size:clamp(36px,4vw,52px);font-weight:300;color:var(--cream);line-height:1.15;">
+        Empat <em style="font-style:italic;color:var(--amber);">sudut</em> nusantara
+      </h2>
+    </div>
+    <div class="origins-grid">
+      <div class="origin-card">
+        <div class="origin-icon">🌿</div>
+        <div class="origin-name">Gayo Arabica</div>
+        <div class="origin-region">Aceh Tengah · 1200–1700 mdpl</div>
+        <p class="origin-desc">Ditanam di dataran tinggi Gayo yang dingin dan berkabut. Proses wet-hull menghasilkan body tebal dengan keasaman rendah yang unik.</p>
+        <div class="origin-flavor">
+          <span class="flavor-tag">Herbal</span>
+          <span class="flavor-tag">Tembakau</span>
+          <span class="flavor-tag">Earthy</span>
+        </div>
+      </div>
+      <div class="origin-card">
+        <div class="origin-icon">⛰️</div>
+        <div class="origin-name">Toraja Arabica</div>
+        <div class="origin-region">Sulawesi Selatan · 1400–2100 mdpl</div>
+        <p class="origin-desc">Berabad-abad ditanam oleh masyarakat Toraja yang menjaga tradisi. Cita rasa kompleks dengan after taste cokelat gelap yang panjang.</p>
+        <div class="origin-flavor">
+          <span class="flavor-tag">Dark Chocolate</span>
+          <span class="flavor-tag">Rempah</span>
+          <span class="flavor-tag">Berry</span>
+        </div>
+      </div>
+      <div class="origin-card">
+        <div class="origin-icon">🌺</div>
+        <div class="origin-name">Kintamani Bali</div>
+        <div class="origin-region">Kintamani · 1200–1500 mdpl</div>
+        <p class="origin-desc">Tumbuh subur di tanah vulkanik Gunung Batur. Proses natural menghasilkan kopi dengan aroma bunga dan kecerahan rasa yang segar.</p>
+        <div class="origin-flavor">
+          <span class="flavor-tag">Citrus</span>
+          <span class="flavor-tag">Jasmine</span>
+          <span class="flavor-tag">Clean</span>
+        </div>
+      </div>
+      <div class="origin-card">
+        <div class="origin-icon">🌊</div>
+        <div class="origin-name">Flores Arabica</div>
+        <div class="origin-region">Bajawa, NTT · 1200–1800 mdpl</div>
+        <p class="origin-desc">Ditanam di tanah vulkanik Flores yang kaya mineral. Dikenal dengan body medium dan aroma cokelat susu yang lembut dan memanjakan.</p>
+        <div class="origin-flavor">
+          <span class="flavor-tag">Milk Choc</span>
+          <span class="flavor-tag">Caramel</span>
+          <span class="flavor-tag">Nutty</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     MENU
+════════════════════════════════════════════════════════ -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="menu-header">
+      <div class="menu-header-left">
+        <div class="eyebrow">Menu Kami</div>
+        <div class="divider"></div>
+        <h2 class="menu-h2">
+          Setiap tegukan,<br />
+          <em>sebuah cerita</em>
+        </h2>
+      </div>
+      <div class="menu-header-right">
+        Semua minuman kami dibuat menggunakan biji pilihan single origin yang di-roast segar setiap hari. Tersedia hot &amp; iced.
+      </div>
+    </div>
+
+    <!-- Tabs (decorative) -->
+    <div class="menu-tabs">
+      <div class="menu-tab active">Minuman Kopi</div>
+      <div class="menu-tab">Non-Kopi</div>
+      <div class="menu-tab">Snack &amp; Kue</div>
+      <div class="menu-tab">Cold Brew</div>
+    </div>
+
+    <!-- Menu Grid (from seeder data) -->
+    <div class="menu-grid">
+
+      <!-- 1. Kopi Susu Gula Aren (Featured) -->
+      <div class="menu-card featured">
+        <div class="menu-card-number">01</div>
+        <span class="menu-card-emoji">☕</span>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Bestseller</span>
+          <span class="menu-tag">Signature</span>
+        </div>
+        <div class="menu-card-name">Kopi Susu<br />Gula Aren</div>
+        <p class="menu-card-desc">
+          Espresso double shot bertemu susu segar pilihan dan gula aren asli dari pohon lontar. Perpaduan manis alami yang tidak ada duanya.
+        </p>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">Rp 18.000<span>/ cup</span></div>
+          <div class="menu-stock stock-ok">● Tersedia (50)</div>
+        </div>
+      </div>
+
+      <!-- 2. Espresso Shot -->
+      <div class="menu-card">
+        <div class="menu-card-number">02</div>
+        <span class="menu-card-emoji">⚡</span>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Single Origin</span>
+          <span class="menu-tag">Strong</span>
+        </div>
+        <div class="menu-card-name">Espresso Shot</div>
+        <p class="menu-card-desc">
+          Single shot espresso pekat dari biji Gayo Arabica pilihan. Bold, intense, dan meninggalkan after taste yang panjang di langit-langit.
+        </p>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">Rp 15.000<span>/ shot</span></div>
+          <div class="menu-stock stock-ok">● Tersedia (100)</div>
+        </div>
+      </div>
+
+      <!-- 3. Matcha Latte -->
+      <div class="menu-card">
+        <div class="menu-card-number">03</div>
+        <span class="menu-card-emoji">🍵</span>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Premium</span>
+          <span class="menu-tag">Non-Kopi</span>
+        </div>
+        <div class="menu-card-name">Matcha Latte</div>
+        <p class="menu-card-desc">
+          Matcha ceremonial grade dari Uji, Jepang, dikocok dengan susu full-fat pilihan. Lembut, creamy, dan sarat antioksidan.
+        </p>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">Rp 22.000<span>/ cup</span></div>
+          <div class="menu-stock stock-low">● Terbatas (30)</div>
+        </div>
+      </div>
+
+      <!-- 4. Americano -->
+      <div class="menu-card">
+        <div class="menu-card-number">04</div>
+        <span class="menu-card-emoji">🫙</span>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Classic</span>
+          <span class="menu-tag">Low Calorie</span>
+        </div>
+        <div class="menu-card-name">Americano</div>
+        <p class="menu-card-desc">
+          Espresso double shot dilarutkan dalam air panas. Bersih, jernih, dan memperlihatkan karakter biji kopi tanpa gangguan.
+        </p>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">Rp 15.000<span>/ cup</span></div>
+          <div class="menu-stock stock-ok">● Tersedia (80)</div>
+        </div>
+      </div>
+
+      <!-- 5. Cappuccino -->
+      <div class="menu-card">
+        <div class="menu-card-number">05</div>
+        <span class="menu-card-emoji">🥛</span>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Italian Style</span>
+          <span class="menu-tag">Creamy</span>
+        </div>
+        <div class="menu-card-name">Cappuccino</div>
+        <p class="menu-card-desc">
+          Espresso dengan microfoam susu yang distem sempurna. Rasio 1:1:1 antara espresso, susu cair, dan foam yang ideal.
+        </p>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">Rp 20.000<span>/ cup</span></div>
+          <div class="menu-stock stock-ok">● Tersedia (60)</div>
+        </div>
+      </div>
+
+      <!-- 6. Cold Brew (bonus item) -->
+      <div class="menu-card">
+        <div class="menu-card-number">06</div>
+        <span class="menu-card-emoji">🧊</span>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Cold Brew</span>
+          <span class="menu-tag">18 Jam</span>
+        </div>
+        <div class="menu-card-name">Cold Brew Nusantara</div>
+        <p class="menu-card-desc">
+          Kopi Toraja direndam dalam air dingin selama 18 jam. Smooth, low-acid, dengan body full yang unik — tanpa sedikit pun rasa pahit.
+        </p>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">Rp 25.000<span>/ bottle</span></div>
+          <div class="menu-stock stock-low">● Terbatas (20)</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PROCESS
+════════════════════════════════════════════════════════ -->
+<section class="process">
+  <div class="container">
+    <div class="process-header">
+      <div class="eyebrow" style="text-align:center;margin-bottom:16px;">Cara Kami Bekerja</div>
+      <h2 class="process-h2">
+        Dari biji hingga <em>cangkir</em> —<br />
+        empat langkah penuh cinta
+      </h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="process-step-num"><span>01</span></div>
+        <div class="process-step-icon">🌱</div>
+        <div class="process-step-title">Seleksi Biji</div>
+        <p class="process-step-desc">Kami bekerjasama langsung dengan petani di Gayo, Toraja, Kintamani, dan Flores. Hanya biji grade 1 yang lolos seleksi kami.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num"><span>02</span></div>
+        <div class="process-step-icon">🔥</div>
+        <div class="process-step-title">Roasting Harian</div>
+        <p class="process-step-desc">Setiap hari kami roast batch kecil. Tidak ada stok lama. Profil roast disesuaikan per origin untuk menonjolkan karakter terbaik.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num"><span>03</span></div>
+        <div class="process-step-icon">⚖️</div>
+        <div class="process-step-title">Brewing Presisi</div>
+        <p class="process-step-desc">Rasio air, suhu, dan waktu ekstraksi dikontrol ketat. Barista kami terlatih dan tersertifikasi untuk menjaga konsistensi di setiap cangkir.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num"><span>04</span></div>
+        <div class="process-step-icon">☕</div>
+        <div class="process-step-title">Sajikan dengan Cerita</div>
+        <p class="process-step-desc">Setiap pesanan disertai kartu kecil tentang asal kopi. Karena kami percaya, kopi lebih nikmat saat kamu tahu perjalanannya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════════════════ -->
+<section class="testimonials">
+  <div class="container">
+    <div class="testimonials-header">
+      <div class="eyebrow" style="text-align:center;margin-bottom:16px;">Kata Pelanggan</div>
+      <h2 class="testimonials-h2">
+        Mereka yang sudah <em style="font-style:italic;color:var(--amber);">merasakan</em>
+      </h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <span class="testimonial-quote">"</span>
+        <p class="testimonial-text">Kopi Susu Gula Aren di sini benar-benar beda. Manisnya natural, tidak eneg, dan kopinya terasa kuat tanpa pahit berlebihan. Satu-satunya tempat yang saya rekomendasikan ke semua teman.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">S</div>
+          <div>
+            <div class="testimonial-name">Sari Dewi</div>
+            <div class="testimonial-role">Pelanggan Tetap · Jakarta Selatan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <span class="testimonial-quote">"</span>
+        <p class="testimonial-text">Sebagai penikmat espresso, saya sangat pemilih. Tapi Kopi Nusantara berhasil meyakinkan saya bahwa biji lokal bisa bersaing dengan kopi terbaik dunia. Espresso mereka memiliki crema yang sempurna.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">B</div>
+          <div>
+            <div class="testimonial-name">Budi Santoso</div>
+            <div class="testimonial-role">Coffee Enthusiast · Bandung</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <span class="testimonial-quote">"</span>
+        <p class="testimonial-text">Cold Brew Nusantara-nya luar biasa. Tidak ada kopi lain yang memberikan pengalaman seperti ini — smooth, full-body, dan after taste-nya bertahan sampai setengah jam. Selalu beli setiap minggu.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div>
+            <div class="testimonial-name">Ahmad Fauzi</div>
+            <div class="testimonial-role">Regular Customer · Depok</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     VISIT
+════════════════════════════════════════════════════════ -->
+<section class="visit" id="kunjungi">
+  <div class="visit-bg-number">123</div>
+  <div class="container">
+    <div class="visit-grid">
+      <div class="visit-text">
+        <div class="eyebrow">Kunjungi Kami</div>
+        <div class="divider"></div>
+        <h2 class="visit-h2">
+          Temukan kami di<br />
+          <em>jantung kota</em>
+        </h2>
+        <div class="visit-info">
+          <div class="visit-info-row">
+            <div class="visit-info-icon">📍</div>
+            <div class="visit-info-content">
+              <div class="visit-info-label">Alamat</div>
+              <div class="visit-info-value">Jl. Sudirman No. 123, Lantai 1<br />Jakarta Pusat, DKI Jakarta 10220</div>
+            </div>
+          </div>
+          <div class="visit-info-row">
+            <div class="visit-info-icon">🕐</div>
+            <div class="visit-info-content">
+              <div class="visit-info-label">Jam Operasional</div>
+              <div class="visit-info-value">Senin – Jumat: 08.00 – 22.00 WIB<br />Sabtu – Minggu: 09.00 – 22.00 WIB</div>
+            </div>
+          </div>
+          <div class="visit-info-row">
+            <div class="visit-info-icon">📞</div>
+            <div class="visit-info-content">
+              <div class="visit-info-label">Kontak & Reservasi</div>
+              <div class="visit-info-value">0812 3456 7890<br />kopinusantara@gmail.com</div>
+            </div>
+          </div>
+          <div class="visit-info-row">
+            <div class="visit-info-icon">🚗</div>
+            <div class="visit-info-content">
+              <div class="visit-info-label">Akses</div>
+              <div class="visit-info-value">MRT Dukuh Atas (5 menit jalan)<br />Parkir tersedia, GoFood &amp; GrabFood</div>
+            </div>
+          </div>
+        </div>
+        <div class="visit-cta">
+          <a href="tel:081234567890" class="btn-primary">Hubungi Kami</a>
+        </div>
+      </div>
+
+      <!-- CSS Map -->
+      <div class="visit-map">
+        <div class="map-grid"></div>
+        <!-- Roads -->
+        <div class="map-road-h" style="top:35%;left:0;right:0;"></div>
+        <div class="map-road-h" style="top:65%;left:0;right:0;opacity:0.5;"></div>
+        <div class="map-road-v" style="left:30%;top:0;bottom:0;"></div>
+        <div class="map-road-v" style="left:60%;top:0;bottom:0;opacity:0.5;"></div>
+        <!-- Pin -->
+        <div class="map-pin-wrap">
+          <div class="map-pulse-2 map-pulse"></div>
+          <div class="map-pulse"></div>
+          <div class="map-pin-body"></div>
+          <div class="map-label">Kopi Nusantara · Sudirman</div>
+        </div>
+        <!-- Decorative labels -->
+        <div style="position:absolute;bottom:16px;left:16px;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(192,120,48,0.4);">Jakarta Pusat</div>
+        <div style="position:absolute;top:16px;right:16px;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(192,120,48,0.4);">DKI Jakarta</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CTA BAND
+════════════════════════════════════════════════════════ -->
+<section class="cta-band">
+  <div class="cta-band-deco"></div>
+  <div class="container">
+    <div class="cta-band-content">
+      <div class="eyebrow cta-band-eyebrow">Newsletter</div>
+      <h2 class="cta-band-h2">
+        Dapatkan info promo &amp;<br />
+        <em>menu terbaru</em> kami
+      </h2>
+      <p class="cta-band-sub">
+        Langganan newsletter kami dan jadilah yang pertama tahu tentang koleksi single origin terbaru dan penawaran spesial.
+      </p>
+      <div class="cta-form">
+        <input class="cta-input" type="email" placeholder="Masukkan email kamu..." />
+        <button class="cta-submit">Daftar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+
+      <!-- Brand -->
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <div class="nav-logo-mark"><span>KN</span></div>
+          <div class="nav-logo-text">
+            <strong>Kopi Nusantara</strong>
+            <em>Premium Coffee</em>
+          </div>
+        </a>
+        <p class="footer-tagline">
+          Merayakan kekayaan kopi nusantara sejak 2019. Setiap cangkir adalah perjalanan ke asal-usulnya.
+        </p>
+        <div class="footer-socials">
+          <div class="social-btn">📷</div>
+          <div class="social-btn">🐦</div>
+          <div class="social-btn">💼</div>
+          <div class="social-btn">▶️</div>
+        </div>
+      </div>
+
+      <!-- Menu -->
+      <div>
+        <div class="footer-col-title">Menu</div>
+        <ul class="footer-links">
+          <li><a href="#">Kopi Panas</a></li>
+          <li><a href="#">Kopi Dingin</a></li>
+          <li><a href="#">Cold Brew</a></li>
+          <li><a href="#">Non-Kopi</a></li>
+          <li><a href="#">Snack &amp; Kue</a></li>
+          <li><a href="#">Merchandise</a></li>
+        </ul>
+      </div>
+
+      <!-- Info -->
+      <div>
+        <div class="footer-col-title">Informasi</div>
+        <ul class="footer-links">
+          <li><a href="#">Tentang Kami</a></li>
+          <li><a href="#">Proses Roasting</a></li>
+          <li><a href="#">Asal Kopi</a></li>
+          <li><a href="#">Program Loyalty</a></li>
+          <li><a href="#">Karir</a></li>
+          <li><a href="#">Blog Kopi</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <div class="footer-col-title">Hubungi</div>
+        <ul class="footer-links">
+          <li><a href="#">0812 3456 7890</a></li>
+          <li><a href="#">kopinusantara@gmail.com</a></li>
+          <li><a href="#">Jl. Sudirman No. 123</a></li>
+          <li><a href="#">Jakarta Pusat</a></li>
+          <li style="margin-top:16px;"><a href="#">GoFood</a></li>
+          <li><a href="#">GrabFood</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 Kopi Nusantara. All rights reserved.</div>
+      <div class="footer-bottom-links">
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Syarat &amp; Ketentuan</a>
+        <a href="#">Sitemap</a>
+      </div>
+      <div class="footer-badge">Made in Indonesia 🇮🇩</div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     MINIMAL SCROLL SCRIPT (navbar only, NO widget)
+════════════════════════════════════════════════════════ -->
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', function() {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Menu tab click (visual only)
+  document.querySelectorAll('.menu-tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.menu-tab').forEach(function(t) { t.classList.remove('active'); });
+      this.classList.add('active');
+    });
+  });
+
+  // === PASANG WIDGET CHATBOT DI SINI ===
+  window.SmartUMKMConfig = {
+    userId:    '48b8c517-5a68-44a2-9c35-d80d8f11318f',
+    apiUrl:    'http://localhost:5000',
+    storeName: 'Nama Toko Kamu',
+    greeting:  'Halo! Ada yang bisa kami bantu? 👋',
+    color:     '#22c55e',
+    position:  'right',
+  };
+  </script>
+<script src="http://localhost:5000/widget/smartumkm-widget.js"></script>
+
+</body>
+</html>
+  
